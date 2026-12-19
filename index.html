@@ -41,7 +41,7 @@ button{width:100%;padding:11px;border:0;border-radius:10px;font-weight:bold;font
 <div class="r"><input id="ut" type="number" step="any" min="0" placeholder="مثال: 66.9"><button class="t" id="sv" style="margin:0">حدّث المتبقي</button></div>
 <div class="bar"><i id="pb"></i></div><div class="m" id="st">-</div><div id="bn" class="bn"></div><div class="m" id="lu"></div></div>
 <div class="card"><h3>سجل آخر 7 أيام</h3><div id="hl"></div></div>
-<div class="card"><h3>الإشعارات</h3><p class="m" style="text-align:right">نزّل تطبيق <b>ntfy</b> (مجاني) واشترك في الموضوع ده على كل موبايل:</p><div class="m"><span id="tp" style="direction:ltr;display:inline-block;color:var(--w);user-select:all"></span></div><p class="m" style="text-align:right">هيجيلكم إشعار عند 50% و70% و90% و100% من حد اليوم.</p><button class="g" id="mu">🔊 الصوت شغال</button><button class="g" id="ex">تصدير نسخة JSON</button><button class="g" id="lv">خروج من الغرفة</button></div>
+<div class="card"><h3>الإشعارات</h3><p class="m" style="text-align:right">نزّل تطبيق <b>ntfy</b> (مجاني) واشترك في الموضوع ده على كل موبايل:</p><div class="m"><span id="tp" style="direction:ltr;display:inline-block;color:var(--w);user-select:all"></span></div><p class="m" style="text-align:right">هيجيلكم إشعار عند 50% و70% و90% و100% من حد اليوم.</p><button class="g" id="tn">🔔 جرّب الإشعار</button><button class="g" id="mu">🔊 الصوت شغال</button><button class="g" id="ex">تصدير نسخة JSON</button><button class="g" id="lv">خروج من الغرفة</button></div>
 </div></div>
 
 <script>self.FB={cfg:{apiKey:"AIzaSyCy0pqmOT3OpWP_BQUIcqXGadF8SBSwDto",authDomain:"home-net-1ee43.firebaseapp.com",projectId:"home-net-1ee43",messagingSenderId:"739314953676",appId:"1:739314953676:web:c316000a585474c6ea8169"}};</script>
@@ -124,5 +124,6 @@ $('lv').onclick=()=>{if(confirm('تخرج من الغرفة على الموبا�
 function beep(fr,d){if(muted)return;try{const x=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(x.destination);o.start();setTimeout(()=>{o.stop();x.close()},d)}catch{}}
 $('mu').onclick=()=>{muted=!muted;$('mu').textContent=muted?'🔇 مكتوم':'🔊 الصوت شغال'};
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({plan,usage},null,2)],{type:'application/json'}));a.download='home-net-'+today()+'.json';a.click()};
+$('tn').onclick=async()=>{try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'hn-'+S.id,title:'باقة البيت',message:'✅ تجربة: الإشعارات شغالة',priority:4})});alert(r.ok?'اتبعت. لو الإشعار ماوصلش راجع اشتراك ntfy':'فشل الإرسال: '+r.status)}catch(e){alert('مفيش اتصال بـ ntfy')}};
 const saved=JSON.parse(localStorage.hn||'null');if(saved)start(saved);
 </script></body></html>
