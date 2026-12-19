@@ -19,7 +19,7 @@ button{width:100%;padding:11px;border:0;border-radius:10px;font-weight:bold;font
 
 <h2>⚡ إدارة باقة البيت Pro</h2>
 <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">1. خطة الباقة <span class="m" id="td"></span></h3>
-<div class="r"><div><label>المتبقي من الباقة (GB) قبل سحب النهاردة</label><input id="pg" type="number" step="any" min="0" placeholder="69.33"></div>
+<div class="r"><div><label>المتبقي من الباقة (GB) قبل سحب النهاردة</label><input id="pg" type="number" step="any" min="0"></div>
 <div><label>آخر يوم في الباقة</label><input id="pe" type="date"></div></div>
 <button id="pl">احسب وضبط الخطة</button><div class="m" id="pv" style="font-size:14px;color:var(--tx)"></div><div id="pa" class="hide"><label>أو اكتب الحد بنفسك (GB) لو عايز تغيّره</label><input id="pm" type="number" step="any" min="0"><button class="t" id="ap">اعتمد الحد ده لكل الغرفة</button></div>
 <div class="r3" style="margin-top:10px"><div class="k">الأيام الباقية<b id="kd">-</b></div><div class="k">الحد الأصلي/يوم<b id="ko">-</b></div><div class="k">حد النهاردة<b id="kl">-</b></div><div class="k">المتبقي الآن<b id="kr">-</b></div><div class="k">سحب النهاردة<b id="ku">-</b></div><div class="k">المعدّل من بكرة<b id="ka">-</b></div></div></div>
@@ -38,7 +38,7 @@ button{width:100%;padding:11px;border:0;border-radius:10px;font-weight:bold;font
 <div id="app" class="hide">
 <div><div class="m">كود الغرفة: <span id="rc"></span></div></div>
 <div class="card"><h3>المتبقي دلوقتي (من تطبيق الشركة)</h3>
-<div class="r"><input id="ut" type="number" step="any" min="0" placeholder="مثال: 66.9"><button class="t" id="sv" style="margin:0">حدّث المتبقي</button></div>
+<div class="r"><input id="ut" type="number" step="any" min="0"><button class="t" id="sv" style="margin:0">حدّث المتبقي</button></div>
 <div class="bar"><i id="pb"></i></div><div class="m" id="st">-</div><div id="bn" class="bn"></div><div class="m" id="lu"></div></div>
 <div class="card"><h3>سجل آخر 7 أيام</h3><div id="hl"></div></div>
 <div class="card"><h3>الإشعارات</h3><p class="m" style="text-align:right">نزّل تطبيق <b>ntfy</b> (مجاني) واشترك في الموضوع ده على كل موبايل:</p><div class="m"><span id="tp" style="direction:ltr;display:inline-block;color:var(--w);user-select:all"></span></div><p class="m" style="text-align:right">هيجيلكم إشعار عند 50% و70% و90% و100% من حد اليوم.</p><button class="g" id="tn">🔔 جرّب الإشعار</button><button class="g" id="mu">🔊 الصوت شغال</button><button class="g" id="ex">تصدير نسخة JSON</button><button class="g" id="lv">خروج من الغرفة</button></div>
@@ -102,6 +102,8 @@ function render(){if(!S)return;const c=calc(),t=today(),f=n=>(+n).toFixed(2);
  const l=[...LV].reverse().find(x=>pct>=x),k=t+'_'+l;
  if(l&&!sent.has(k)){sent.add(k);
   setDoc(doc(db,'rooms',S.id,'alerts',k),{date:t,level:l,used:+f(used),limit:+f(c.limit)}).then(()=>ping(l,used,c.limit)).catch(()=>{});}}
+function push(m,p){return fetch('https://ntfy.sh/hn-'+S.id+'?title='+encodeURIComponent('باقة البيت')+'&priority='+p,{method:'POST',body:m,mode:'no-cors'})}
+function ping(l,u,lim){const f=n=>(+n).toFixed(2);push(l>=100?`🚨 وصلتوا للحد اليومي (${f(u)}/${f(lim)} GB)`:`تم استهلاك ${l}% من حد اليوم (${f(u)}/${f(lim)} GB)`,l>=100?5:l>=90?4:3).catch(()=>{});}
 setInterval(render,60000);$('td').textContent=today();
 
 let pend=null,want=false;
@@ -124,6 +126,6 @@ $('lv').onclick=()=>{if(confirm('تخرج من الغرفة على الموبا�
 function beep(fr,d){if(muted)return;try{const x=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(x.destination);o.start();setTimeout(()=>{o.stop();x.close()},d)}catch{}}
 $('mu').onclick=()=>{muted=!muted;$('mu').textContent=muted?'🔇 مكتوم':'🔊 الصوت شغال'};
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({plan,usage},null,2)],{type:'application/json'}));a.download='home-net-'+today()+'.json';a.click()};
-$('tn').onclick=async()=>{try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:'hn-'+S.id,title:'باقة البيت',message:'✅ تجربة: الإشعارات شغالة',priority:4})});alert(r.ok?'اتبعت. لو الإشعار ماوصلش راجع اشتراك ntfy':'فشل الإرسال: '+r.status)}catch(e){alert('مفيش اتصال بـ ntfy')}};
+$('tn').onclick=async()=>{try{await push('✅ تجربة: الإشعارات شغالة',4);alert('اتبعت. لو الإشعار ماوصلش راجع اشتراك ntfy')}catch(e){alert('الموبايل مش قادر يوصل لـ ntfy.sh. جرّب بيانات الموبايل بدل الواي فاي')}};
 const saved=JSON.parse(localStorage.hn||'null');if(saved)start(saved);
 </script></body></html>
