@@ -17,7 +17,7 @@ button{width:100%;padding:11px;border:0;border-radius:10px;font-weight:bold;font
 .bn{display:none;margin-top:10px;padding:12px;border-radius:12px;font-size:13px;text-align:center;font-weight:bold}.bn.w{display:block;background:#3f2f0b;border:1px solid var(--w);color:#ffe08a}.bn.d{display:block;background:#4d121e;border:1px solid var(--d);color:#ffd6de}
 </style></head><body><div class="w">
 
-<h2>⚡ إدارة باقة البيت Pro <small style="font-size:11px;color:var(--m)">v10</small></h2>
+<h2>⚡ إدارة باقة البيت Pro <small style="font-size:11px;color:var(--m)">v11</small></h2>
 <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center">1. خطة الباقة <span class="m" id="td"></span></h3>
 <div class="r"><div><label>المتبقي من الباقة (GB) قبل سحب النهاردة</label><input id="pg" type="number" step="any" min="0"></div>
 <div><label>آخر يوم في الباقة</label><input id="pe" type="date"></div></div>
@@ -41,7 +41,11 @@ button{width:100%;padding:11px;border:0;border-radius:10px;font-weight:bold;font
 <div class="r"><input id="ut" type="number" step="any" min="0"><button class="t" id="sv" style="margin:0">حدّث المتبقي</button></div>
 <div class="bar"><i id="pb"></i></div><div class="m" id="st">-</div><div id="bn" class="bn"></div><div class="m" id="lu"></div><div class="m" id="pj" style="margin-top:6px"></div></div>
 <div class="card"><h3>سجل آخر 7 أيام</h3><div id="hl"></div></div>
-<div class="card"><h3>الإشعارات</h3><p class="m" style="text-align:right">نزّل تطبيق <b>ntfy</b> (مجاني) واشترك في الموضوع ده على كل موبايل:</p><div class="m"><span id="tp" style="direction:ltr;display:inline-block;color:var(--w);user-select:all"></span></div><p class="m" style="text-align:right">هيجيلكم إشعار عند 50% و70% و90% و100% من حد اليوم.</p><button class="g" id="cc">📋 نسخ كود الغرفة</button><button class="g" id="ct">📋 نسخ موضوع ntfy</button><button class="g" id="tn">🔔 جرّب الإشعار</button><button class="g" id="mu">🔊 الصوت شغال</button><button class="g" id="ex">تصدير نسخة JSON</button><label>باسورد جديد للغرفة (8 حروف أو أكتر)</label><input id="np" type="password"><button class="g" id="cpw">تغيير باسورد الغرفة</button><button class="g" id="lv">خروج من الغرفة</button></div>
+<div class="card"><h3>إشعارات تيليجرام (الأضمن)</h3><p class="m" style="text-align:right">1) في تيليجرام ابحث عن <b>@BotFather</b> واكتب <b>/newbot</b> وانسخ التوكن.<br>2) اعمل جروب للأسرة وضيف البوت فيه واكتب أي رسالة.<br>3) الصق التوكن هنا واترك رقم الجروب فاضي، واضغط الزرار.</p>
+<label>توكن البوت</label><input id="tt" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+<label>رقم الجروب (اتركه فاضي ليتحدد تلقائيًا)</label><input id="tc" dir="ltr" autocomplete="off">
+<button class="t" id="ts">حفظ وجرّب تيليجرام</button><div class="m" id="tsl" style="margin-top:6px"></div></div>
+<div class="card"><h3>الإشعارات (ntfy)</h3><p class="m" style="text-align:right">نزّل تطبيق <b>ntfy</b> (مجاني) واشترك في الموضوع ده على كل موبايل:</p><div class="m"><span id="tp" style="direction:ltr;display:inline-block;color:var(--w);user-select:all"></span></div><p class="m" style="text-align:right">هيجيلكم إشعار عند 50% و70% و90% و100% من حد اليوم.</p><button class="g" id="cc">📋 نسخ كود الغرفة</button><button class="g" id="ct">📋 نسخ موضوع ntfy</button><button class="g" id="tn">🔔 جرّب الإشعار</button><button class="g" id="mu">🔊 الصوت شغال</button><button class="g" id="ex">تصدير نسخة JSON</button><label>باسورد جديد للغرفة (8 حروف أو أكتر)</label><input id="np" type="password"><button class="g" id="cpw">تغيير باسورد الغرفة</button><button class="g" id="lv">خروج من الغرفة</button></div>
 </div></div>
 
 <script>self.FB={cfg:{apiKey:"AIzaSyCy0pqmOT3OpWP_BQUIcqXGadF8SBSwDto",authDomain:"home-net-1ee43.firebaseapp.com",projectId:"home-net-1ee43",messagingSenderId:"739314953676",appId:"1:739314953676:web:c316000a585474c6ea8169"}};</script>
@@ -87,7 +91,7 @@ function calc(){const t=today();if(!plan.end||plan.gb==null)return null;
  const b=plan.base||{date:plan.from,gb:plan.gb},cu=plan.cur||{date:plan.from,gb:plan.gb},
   start=b.date===t?b.gb:cu.gb,used=b.date===t?Math.max(0,b.gb-cu.gb):0,rem=cu.gb;
  return{left,used,rem,limit:plan.limit>0?plan.limit:start/left,orig:plan.gb/Math.max(1,Math.round((Date.parse(plan.end)-Date.parse(plan.from))/864e5)),adj:left>1?Math.max(0,rem)/(left-1):0};}
-function render(){if(!S)return;const c=calc(),t=today(),f=n=>(+n).toFixed(2);$('pj').textContent='';
+function render(){if(!S)return;const c=calc(),t=today(),f=n=>(+n).toFixed(2);$('pj').textContent='';$('tsl').textContent=plan.tg?'✅ تيليجرام متفعّل وبيبعت لكل أعضاء الجروب':'';
  const hh={...(plan.hist||{}),[t]:c&&c.used?+c.used.toFixed(2):0};
  $('hl').innerHTML='';Object.keys(hh).sort().reverse().slice(0,7).forEach(d=>{const r=document.createElement('div');r.className='it';const a=document.createElement('span');a.textContent=d;const b=document.createElement('b');b.textContent=f(hh[d])+' GB';r.append(a,b);$('hl').append(r)});
  $('lu').textContent=plan.cur&&plan.cur.at?'آخر تحديث: '+new Date(plan.cur.at).toLocaleTimeString('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit'})+(plan.cur.by?' — '+plan.cur.by:'')+(Date.now()-plan.cur.at>216e5?' ⚠️ ماتحدّثش بقاله فترة':''):'';
@@ -107,7 +111,9 @@ function render(){if(!S)return;const c=calc(),t=today(),f=n=>(+n).toFixed(2);$('
 async function save(p){try{await setDoc(doc(db,'rooms',S.id),{data:await seal(p)},{merge:true});return true}catch(e){alert('تعذر الحفظ. تأكد من النت وجرّب تاني');return false}}
 async function push(m,p){const u='https://ntfy.sh/'+TOPIC+'?title='+encodeURIComponent('باقة البيت')+'&priority='+p+'&click='+encodeURIComponent(location.origin+location.pathname);
  try{const r=await fetch(u,{method:'POST',body:m});return r.ok}catch(e){await fetch(u,{method:'POST',body:m,mode:'no-cors'});return null}}
-function ping(l,u,lim){const f=n=>(+n).toFixed(2);push(l>=100?`🚨 وصلتوا للحد اليومي (${f(u)}/${f(lim)} GB)`:`تم استهلاك ${l}% من حد اليوم (${f(u)}/${f(lim)} GB)`,l>=100?5:l>=90?4:3).then(ok=>{if(ok===false)alert('ntfy رفض الإشعار')}).catch(()=>alert('تعذر إرسال الإشعار. تأكد من النت'))}
+function tg(m){const t=plan.tg;if(!t)return Promise.resolve('none');return fetch(`https://api.telegram.org/bot${t.token}/sendMessage?chat_id=${encodeURIComponent(t.chat)}&text=${encodeURIComponent(m)}`).then(r=>r.json()).then(j=>!!j.ok)}
+function ping(l,u,lim){const f=n=>(+n).toFixed(2),m=l>=100?`🚨 وصلتوا للحد اليومي (${f(u)}/${f(lim)} GB)`:`تم استهلاك ${l}% من حد اليوم (${f(u)}/${f(lim)} GB)`;
+ Promise.allSettled([push(m,l>=100?5:l>=90?4:3),tg(m)]).then(rs=>{if(!rs.some(r=>r.status==='fulfilled'&&r.value!==false&&r.value!=='none'))alert('تعذر إرسال الإشعار. اتأكد من النت أو من إعداد تيليجرام')})}
 setInterval(render,60000);$('td').textContent=today();
 
 let pend=null,want=false;
@@ -117,7 +123,7 @@ $('pl').onclick=()=>{const gb=parseFloat($('pg').value),end=$('pe').value,days=M
  $('pv').textContent=`الحد اليومي: ${lim.toFixed(2)} GB = ${Math.round(lim*1024)} MB (على ${days} يوم)`;$('pa').classList.remove('hide');$('kd').textContent=days;$('ko').textContent=lim.toFixed(2)+' GB';$('ka').textContent=days>1?(gb/(days-1)).toFixed(2)+' GB':'-';};
 $('ap').onclick=async()=>{if(!pend)return;const man=parseFloat($('pm').value),limit=man>0?man:pend.lim;
  if(!S){pend.limit=+limit.toFixed(4);want=true;$('pv').textContent='هيتعتمد الحد ده ('+limit.toFixed(2)+' GB = '+Math.round(limit*1024)+' MB) أول ما تنشئ الغرفة';$('pa').classList.add('hide');return}
- if(!await save({gb:pend.gb,end:pend.end,from:today(),limit:+limit.toFixed(4),base:{date:today(),gb:pend.gb},cur:{date:today(),gb:pend.gb},hist:plan.hist||{}}))return;
+ if(!await save({gb:pend.gb,end:pend.end,from:today(),limit:+limit.toFixed(4),base:{date:today(),gb:pend.gb},cur:{date:today(),gb:pend.gb},hist:plan.hist||{},tg:plan.tg}))return;
  $('pv').textContent='تم اعتماد الحد للغرفة: '+limit.toFixed(2)+' GB = '+Math.round(limit*1024)+' MB';$('pa').classList.add('hide');};
 const addD=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);$('pe').min=addD(today(),1);
 $('sv').onclick=async()=>{const R=parseFloat($('ut').value);if(isNaN(R)||R<0||plan.gb==null)return alert('اعتمد الخطة الأول واكتب رقم صحيح');
@@ -133,7 +139,9 @@ $('lv').onclick=()=>{if(confirm('تخرج من الغرفة على الموبا�
 function beep(fr,d){if(muted)return;try{const x=new(window.AudioContext||window.webkitAudioContext)(),o=x.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(x.destination);o.start();setTimeout(()=>{o.stop();x.close()},d)}catch{}}
 $('mu').onclick=()=>{muted=!muted;$('mu').textContent=muted?'🔇 مكتوم':'🔊 الصوت شغال'};
 $('ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({plan},null,2)],{type:'application/json'}));a.download='home-net-'+today()+'.json';a.click()};
-$('tn').onclick=async()=>{try{const ok=await push('✅ تجربة: الإشعارات شغالة',4);alert(ok===true?'السيرفر استلم الإشعار ✅. لو ماوصلش موبايلك فالمشكلة في تطبيق ntfy أو إعدادات البطارية':ok===null?'اتبعت لكن مقدرتش أتأكد إن السيرفر استلمها. افتح صفحة الموضوع في المتصفح وشوف':'السيرفر رفض الإشعار')}catch(e){alert('الموبايل مش قادر يوصل لـ ntfy.sh. جرّب بيانات الموبايل بدل الواي فاي')}};
+$('tn').onclick=async()=>{const m='✅ تجربة: الإشعارات شغالة',[a,b]=await Promise.allSettled([push(m,4),tg(m)]);
+ const n=a.status==='rejected'?'ntfy: مفيش اتصال':a.value===true?'ntfy: السيرفر استلم ✅':a.value===null?'ntfy: اتبعت بس مقدرتش أتأكد (ممكن يكون محجوب)':'ntfy: السيرفر رفض',
+  t=b.status==='rejected'?'تيليجرام: مفيش اتصال':b.value==='none'?'تيليجرام: مش متفعّل':b.value?'تيليجرام: اتبعت ✅':'تيليجرام: رفض';alert(n+'\n'+t)};
 $('cpw').onclick=async()=>{const pw=$('np').value;if(pw.length<8)return alert('الباسورد لازم 8 حروف أو أكتر');
  if(!confirm('هتتغير الباسورد، وباقي الموبايلات لازم تدخل بالباسورد الجديد. تكمل؟'))return;
  const old=KEY;try{const salt=crypto.getRandomValues(new Uint8Array(16)),nk=await derive(pw,salt);KEY=nk;
@@ -142,5 +150,13 @@ $('cpw').onclick=async()=>{const pw=$('np').value;if(pw.length<8)return alert('�
 const cpy=(t,m)=>navigator.clipboard.writeText(t).then(()=>alert(m)).catch(()=>alert('انسخه بضغطة طويلة عليه'));
 $('cc').onclick=()=>cpy(S.id,'اتنسخ كود الغرفة');$('ct').onclick=()=>cpy(TOPIC,'اتنسخ موضوع ntfy');
 $('ut').onkeydown=e=>{if(e.key==='Enter')$('sv').click()};
+$('ts').onclick=async()=>{const token=$('tt').value.trim();let chat=$('tc').value.trim();if(!token)return alert('الصق توكن البوت الأول');
+ try{const api=m=>`https://api.telegram.org/bot${token}/${m}`;
+  if(!chat){const r=await(await fetch(api('getUpdates?limit=50'))).json();if(!r.ok)return alert('التوكن غلط');
+   const c=(r.result||[]).map(x=>(x.message||x.my_chat_member||x.channel_post||{}).chat).filter(Boolean).pop();
+   if(!c)return alert('ضيف البوت للجروب واكتب فيه أي رسالة، وجرّب تاني');chat=String(c.id)}
+  const j=await(await fetch(api('sendMessage?chat_id='+encodeURIComponent(chat)+'&text='+encodeURIComponent('✅ تجربة: إشعارات باقة البيت شغالة')))).json();
+  if(!j.ok)return alert('تيليجرام رفض: '+(j.description||''));
+  if(await save({...plan,tg:{token,chat}})){$('tt').value='';$('tc').value='';alert('تيليجرام اشتغل ✅ والإشعارات هتوصل لكل أعضاء الجروب')}}catch(e){alert('تعذر الاتصال بتيليجرام')}};
 const saved=JSON.parse(localStorage.hn||'null');if(saved)start(saved);
 </script></body></html>
